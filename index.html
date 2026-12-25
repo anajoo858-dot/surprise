@@ -2,105 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARACHNID — The Protagonist</title>
-<meta name="theme-color" content="#080b0b">
+<title>SPIDER — The Protagonist</title>
+<meta name="theme-color" content="#aab6d0">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b0b;color:#edf1e9;font-family:Manrope,system-ui}
-#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,#29312a 0%,#111713 43%,#070909 100%)}canvas{display:block}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 37%,#0009 100%)}
-header{position:fixed;z-index:2;top:0;left:0;right:0;padding:25px 32px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.brand{display:flex;gap:12px;align-items:center}.mark{width:34px;height:34px;border:1px solid #a0b18c;border-radius:50%;display:grid;place-items:center;color:#d4dda9}.brand strong{font-size:12px;letter-spacing:.22em}.brand small{display:block;margin-top:4px;color:#9ba69a;font:9px 'DM Mono';letter-spacing:.16em}
-.status{font:10px 'DM Mono';letter-spacing:.12em;border:1px solid #ffffff24;padding:9px 13px;border-radius:30px;background:#11181599;color:#d5dfc9}
-.info{position:fixed;z-index:2;left:32px;bottom:30px;max-width:320px;pointer-events:none}.kicker{font:10px 'DM Mono';letter-spacing:.22em;color:#c6d49e;margin-bottom:12px}
-h1{font-size:clamp(34px,5vw,62px);line-height:.92;letter-spacing:-.065em;margin:0 0 13px;font-weight:700}.desc{font-size:12px;line-height:1.7;color:#b4bdb2;max-width:290px}
-.controls{position:fixed;z-index:3;right:25px;bottom:25px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:360px}
-button{font:10px 'DM Mono';letter-spacing:.08em;color:#e2e8dc;background:#101713d9;border:1px solid #ffffff2a;padding:12px 14px;border-radius:4px;cursor:pointer;backdrop-filter:blur(12px)}button:hover,button.active{border-color:#c4d4a0;color:#e6f0c9;background:#293427}
-.hint{position:fixed;right:28px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:#9ba698;font:9px 'DM Mono';letter-spacing:.17em;z-index:2}
-.loader{position:fixed;inset:0;z-index:10;background:#080b0b;display:grid;place-items:center;transition:opacity .6s}.loader.hide{opacity:0;pointer-events:none}.loadtxt{font:10px 'DM Mono';letter-spacing:.24em;color:#d1dcae}
-@media(max-width:650px){header{padding:17px}.info{left:18px;bottom:100px}.desc{max-width:230px}.controls{right:12px;bottom:12px;max-width:210px}button{padding:10px}.hint{display:none}.status{font-size:8px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#aab6d0;color:#fff;font-family:system-ui, sans-serif}
+#stage{position:fixed;inset:0;background:linear-gradient(#c4c9db 0%,#a9cce0 47%,#617b9a 48%,#293d5b 100%)}canvas{display:block}
+header{position:fixed;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none;text-shadow:0 2px 8px #26334d88}
+.brand{font-weight:900;letter-spacing:.16em;font-size:12px}.status{font-size:10px;letter-spacing:.12em;background:#28395588;padding:9px 13px;border-radius:20px}
+.info{position:fixed;left:24px;bottom:22px;z-index:2;text-shadow:0 2px 8px #1c2b45aa;pointer-events:none}.info small{font-size:10px;letter-spacing:.18em;font-weight:800}.info h1{font-size:clamp(30px,5vw,54px);line-height:.95;margin:8px 0;font-weight:950;letter-spacing:-.05em}.info p{font-size:12px;margin:0;color:#f2f4ff}
+.controls{position:fixed;right:20px;bottom:20px;z-index:3;display:flex;gap:8px}
+button{border:1px solid #ffffff88;background:#273b5dcc;color:white;padding:11px 14px;border-radius:22px;font-weight:800;font-size:10px;letter-spacing:.06em;cursor:pointer}
+button.active{background:#fff;color:#59688e}
+@media(max-width:600px){.info{bottom:76px;left:16px}.controls{right:12px;bottom:12px}button{padding:10px}.status{font-size:8px}}
 </style>
 </head>
 <body>
-<div id="stage"></div><div class="vignette"></div>
-<div class="loader" id="loader"><div class="loadtxt">AWAKENING THE PROTAGONIST...</div></div>
-<header><div class="brand"><div class="mark">✳</div><div><strong>FIELD / 08</strong><small>THE LEAD CHARACTER · SPECIMEN 001</small></div></div><div class="status">● &nbsp; LIVE 3D CREATURE</div></header>
-<div class="info"><div class="kicker">THE PROTAGONIST — 001</div><h1>Small world.<br>Giant spider.</h1><div class="desc">A larger-than-life arachnid hero. Explore its intricate anatomy, velvet-like hairs, glossy eyes and articulated legs.</div></div>
-<div class="hint">DRAG TO ORBIT &nbsp; / &nbsp; SCROLL TO APPROACH</div>
-<div class="controls"><button id="rotate" class="active">AUTO ROTATE · ON</button><button id="reset">RESET VIEW</button><button id="light">LIGHTING · DRAMATIC</button></div>
+<div id="stage"></div>
+<header><div class="brand">✦ &nbsp; SPIDER / 001</div><div class="status">● &nbsp; THE PROTAGONIST</div></header>
+<div class="info"><small>MEET YOUR NEW HERO</small><h1>Little legs.<br>Big personality.</h1><p>A tiny lavender adventurer. Drag to explore.</p></div>
+<div class="controls"><button id="rotate" class="active">AUTO ROTATE · ON</button><button id="reset">RESET VIEW</button></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const host=document.querySelector('#stage'),scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0b100d,.018);
-const camera=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.1,120);camera.position.set(5.9,3.7,8.6);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=4.2;controls.maxDistance=18;controls.target.set(0,1.05,0);controls.autoRotate=true;controls.autoRotateSpeed=.38;
-scene.add(new THREE.HemisphereLight(0xc7d5c4,0x1a100c,1.65));
-const key=new THREE.DirectionalLight(0xffe4c9,4.2);key.position.set(5,9,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-9;key.shadow.camera.right=9;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;scene.add(key);
-const rim=new THREE.PointLight(0x9ebc9a,48,22);rim.position.set(-6,4,-5);scene.add(rim);
-const fill=new THREE.PointLight(0xc58c5c,22,18);fill.position.set(3,2,7);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(30,96),new THREE.MeshStandardMaterial({color:0x111712,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
+const host=document.querySelector('#stage'),scene=new THREE.Scene();scene.background=new THREE.Color(0xb9c4dc);scene.fog=new THREE.Fog(0xb9c4dc,15,35);
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);camera.position.set(4.8,3.1,7.8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=4;controls.maxDistance=15;controls.target.set(0,1.05,0);controls.autoRotate=true;controls.autoRotateSpeed=.65;
+scene.add(new THREE.HemisphereLight(0xf4f0ff,0x52617d,2.1));
+const sun=new THREE.DirectionalLight(0xfff3ff,3.2);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9caeff,1.6);fill.position.set(5,4,-5);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x526783,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(200,100,0x52617b,0x40516c);grid.position.y=-.018;grid.material.transparent=true;grid.material.opacity=.38;scene.add(grid);
 const spider=new THREE.Group();scene.add(spider);
-const carapace=new THREE.MeshPhysicalMaterial({color:0x30231c,roughness:.3,metalness:.12,clearcoat:.8,clearcoatRoughness:.24});
-const abdomenMat=new THREE.MeshPhysicalMaterial({color:0x4b3022,roughness:.38,metalness:.06,clearcoat:.75,clearcoatRoughness:.27});
-const dark=new THREE.MeshStandardMaterial({color:0x17110e,roughness:.38,metalness:.18});
-const jointMat=new THREE.MeshPhysicalMaterial({color:0x201713,roughness:.24,metalness:.16,clearcoat:.9});
-const hairMat=new THREE.MeshStandardMaterial({color:0x9b7655,roughness:.85});
-const paleHair=new THREE.MeshStandardMaterial({color:0xc09a70,roughness:.8});
-const eyeMat=new THREE.MeshPhysicalMaterial({color:0x030506,roughness:.025,metalness:.12,clearcoat:1,clearcoatRoughness:.02});
-const highlightMat=new THREE.MeshBasicMaterial({color:0xffffff});
-function ell(parent,p,s,mat,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,Math.max(12,seg/2)),mat);m.position.set(...p);m.scale.set(...s);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function tube(parent,pts,r,mat,radial=9){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(12,pts.length*7),r,radial,false),mat);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
-function hair(parent,a,b,r=.008,mat=hairMat){tube(parent,[a,b],r,mat,5)}
-function joint(p,r){ell(spider,p,[r,r,r],jointMat,20)}
-// Rounded, substantial abdomen and cephalothorax: the abdomen is deliberately dominant.
-const abdomen=ell(spider,[0,1.34,-.93],[.88,.77,1.18],abdomenMat,64);abdomen.rotation.x=-.12;
-ell(spider,[0,1.14,.13],[.63,.48,.72],carapace,56);
-ell(spider,[0,1.31,-.1],[.47,.055,.54],new THREE.MeshStandardMaterial({color:0x725039,roughness:.65}),40);
-tube(spider,[[0,1.55,-1.92],[0,1.94,-1.35],[0,2.02,-.8],[0,1.83,-.32]],.018,hairMat,6);
-ell(spider,[0,1.12,-.24],[.17,.16,.28],dark,24);
-// Subtle natural dorsal patterning on abdomen
-const stripeMat=new THREE.MeshStandardMaterial({color:0x9a6844,roughness:.72});
-for(let side of [-1,1])for(let i=0;i<4;i++){const z=-1.68+i*.34;const x=side*(.48-i*.035);const y=1.52+Math.sin(i*.7)*.1;const m=ell(spider,[x,y,z],[.18,.025,.12],stripeMat,18);m.rotation.y=side*.28;m.rotation.z=side*.12}
-for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const p=[Math.cos(a)*.82,1.35+Math.sin(a)*.55,-.94+Math.sin(a*2)*.2];hair(spider,p,[p[0]*1.08,p[1]+Math.sin(a)*.09,p[2]+Math.cos(a)*.08],.009,i%3?hairMat:paleHair)}
-// Dense short setae across the abdomen, kept light enough for mobile GPUs
-for(let i=0;i<190;i++){const u=(i+.5)/190, v=i*2.39996;const y=1.34+(u*2-1)*.68;const ring=Math.sqrt(Math.max(0,1-((y-1.34)/.77)**2));const x=Math.cos(v)*.87*ring,z=-.93+Math.sin(v)*1.16*ring;const n=new THREE.Vector3(x/.88,(y-1.34)/.77,(z+.93)/1.18).normalize();const a=[x,y,z],b=[x+n.x*.045,y+n.y*.045+.015,z+n.z*.045];hair(spider,a,b,.0045,i%4===0?paleHair:hairMat)}
-// Carapace rim and eye mound
-ell(spider,[0,1.42,.54],[.39,.27,.28],dark,40);
-const eyes=[[-.29,1.48,.68],[-.1,1.56,.77],[.1,1.56,.77],[.29,1.48,.68],[-.38,1.32,.64],[-.19,1.29,.79],[.19,1.29,.79],[.38,1.32,.64]];
-for(const p of eyes){ell(spider,p,[.078,.085,.066],eyeMat,24);ell(spider,[p[0]-.018,p[1]+.025,p[2]+.052],[.018,.02,.008],highlightMat,12)}
-// Chelicerae and curved fangs
-for(const s of [-1,1]){ell(spider,[s*.2,1.05,.76],[.14,.17,.14],dark,28);tube(spider,[[s*.2,1.02,.83],[s*.23,.88,.96],[s*.2,.73,1.02],[s*.16,.69,.95]],.052,jointMat,10);ell(spider,[s*.16,.69,.95],[.055,.06,.06],dark,18)}
-// Pedipalps: shorter sensory appendages in front of the mouth
-for(const s of [-1,1]){tube(spider,[[s*.34,1.02,.58],[s*.48,.88,.78],[s*.42,.76,.98]],.075,carapace,10);joint([s*.48,.88,.78],.075);ell(spider,[s*.42,.76,.98],[.085,.07,.09],jointMat,18)}
-// Eight legs, built from curved tapered sections with distinct joints and fine bristles.
-const legEnds=[];
-for(const side of [-1,1])for(let i=0;i<4;i++){
- const z=.52-i*.43, f=[.9,.34,-.32,-.88][i], reach=[1.42,1.65,1.72,1.42][i];
- const hip=[side*.48,1.13,z], coxa=[side*.78,1.08,z+f*.12], femurEnd=[side*(reach*.7),1.58,z+f*.58], knee=[side*reach,1.49,z+f*.72], tibiaEnd=[side*(reach+.42),.88,z+f*1.03], metatarsus=[side*(reach+.58),.36,z+f*1.2], foot=[side*(reach+.64),.11,z+f*1.34];
- tube(spider,[hip,coxa],.13,carapace,12);joint(coxa,.14);
- tube(spider,[coxa,[side*.98,1.34,z+f*.28],femurEnd,knee],.105,carapace,12);joint(knee,.112);
- tube(spider,[knee,[side*(reach+.2),1.26,z+f*.88],tibiaEnd],.072,jointMat,10);joint(tibiaEnd,.08);
- tube(spider,[tibiaEnd,metatarsus,foot],.045,carapace,9);
- // Fine, angled sensory hairs on both sides of the leg segments
- for(let h=0;h<13;h++){const t=.12+h*.061;const base=new THREE.Vector3(...coxa).lerp(new THREE.Vector3(...knee),t);for(let s2 of [-1,1]){const tip=base.clone().add(new THREE.Vector3(side*.055*s2,.055+(h%3)*.012,(h%2?1:-1)*.045));hair(spider,base.toArray(),tip.toArray(),.006,h%4===0?paleHair:hairMat)}}
- for(let h=0;h<10;h++){const t=.14+h*.075;const base=new THREE.Vector3(...knee).lerp(new THREE.Vector3(...tibiaEnd),t);const tip=base.clone().add(new THREE.Vector3(side*.055,.05,(h%2?1:-1)*.035));hair(spider,base.toArray(),tip.toArray(),.005,hairMat)}
- // Tiny paired claws at each foot
- for(let c of [-1,1])tube(spider,[foot,[foot[0]+side*.025,foot[1]-.035,foot[2]+c*.045],[foot[0]+side*.035,foot[1]-.08,foot[2]+c*.065]],.014,dark,6);
- legEnds.push(foot);
+const lavender=new THREE.MeshToonMaterial({color:0xb99af2,gradientMap:null});
+const lightLav=new THREE.MeshToonMaterial({color:0xd6c5ff});
+const shadeLav=new THREE.MeshToonMaterial({color:0x8b70c8});
+const dark=new THREE.MeshToonMaterial({color:0x342b50});
+const black=new THREE.MeshPhysicalMaterial({color:0x050611,roughness:.08,clearcoat:1});
+const white=new THREE.MeshBasicMaterial({color:0xffffff});
+const bandage=new THREE.MeshToonMaterial({color:0xf3eee0});
+const outlineMat=new THREE.MeshBasicMaterial({color:0x44375f,side:THREE.BackSide});
+function sphere(parent,pos,scale,mat,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function link(parent,a,b,r1,r2,mat){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),12,1),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function joint(p,r=.13){sphere(spider,p,[r,r,r],lightLav,24)}
+// A plump pear-shaped rear abdomen and a friendly front head.
+sphere(spider,[0,1.48,-.66],[.83,.77,1.03],lavender,56);
+sphere(spider,[0,1.22,.18],[.67,.53,.62],lightLav,48);
+sphere(spider,[0,1.52,-.65],[.84,.78,1.04],outlineMat,48).scale.multiplyScalar(1.012);
+sphere(spider,[0,1.24,.2],[.68,.54,.63],outlineMat,48).scale.multiplyScalar(1.012);
+// Soft lavender dorsal plates and little crown spikes.
+for(let s of [-1,1])for(let i=0;i<2;i++){
+ const x=s*(.35+i*.19),z=-.78-i*.22;
+ const spike=sphere(spider,[x,2.17-i*.03,z],[.13,.28,.14],lightLav,24);spike.rotation.z=-s*.38;spike.rotation.x=-.2;
 }
-// Spinnerets at rear
-for(let s of [-1,1]){tube(spider,[[s*.12,1.08,-1.85],[s*.13,1.02,-2.08],[s*.1,1,-2.2]],.07,dark,8)}
-// Soft ground halo
-const ring=new THREE.Mesh(new THREE.RingGeometry(2.85,2.88,100),new THREE.MeshBasicMaterial({color:0x87966d,transparent:true,opacity:.18,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-.055;scene.add(ring);
-spider.position.y=.015;
-let dramatic=true;
+// Small raised bumps along the forehead
+for(let i=0;i<5;i++)sphere(spider,[(i-2)*.13,1.68,.64],[.045,.05,.045],shadeLav,16);
+// Two oversized glossy eyes with bright reflections.
+for(let s of [-1,1]){
+ sphere(spider,[s*.205,1.43,.72],[.19,.205,.105],dark,32);
+ sphere(spider,[s*.205,1.44,.795],[.145,.16,.09],black,32);
+ sphere(spider,[s*.245,1.50,.872],[.043,.052,.022],white,16);
+ sphere(spider,[s*.15,1.39,.873],[.018,.022,.012],white,12);
+}
+// Four small front palps and two tiny ivory fangs.
+for(let s of [-1,1]){
+ const p1=[s*.37,1.12,.58],p2=[s*.43,.88,.78],p3=[s*.35,.76,.88];
+ link(spider,p1,p2,.12,.095,lavender);joint(p2,.105);link(spider,p2,p3,.09,.07,lightLav);
+ const fang=sphere(spider,[s*.16,.91,.83],[.065,.14,.065],bandage,20);fang.rotation.z=-s*.2;
+}
+// Eight expressive legs: chunky tapered segments, rounded joints, gently bent stance.
+const legs=[];
+for(const s of [-1,1])for(let i=0;i<4;i++){
+ const z=.48-i*.42;
+ const hip=[s*.48,1.18,z],knee=[s*(1.03+(i===0?.08:0)),1.43,z+(i-1.5)*.18],ankle=[s*(1.53+(i===1?.08:0)),.72,z+(i-1.5)*.31],foot=[s*(1.62+(i===1?.08:0)),.09,z+(i-1.5)*.37];
+ sphere(spider,hip,[.2,.19,.2],shadeLav,24);
+ link(spider,hip,knee,.17,.13,lavender);joint(knee,.145);
+ link(spider,knee,ankle,.13,.095,lightLav);joint(ankle,.105);
+ link(spider,ankle,foot,.09,.055,lavender);
+ const toe=sphere(spider,[foot[0],.09,foot[2]],[.07,.09,.07],lightLav,20);
+ legs.push({hip,knee,ankle,foot});
+ // Sparse little purple flecks like painted markings
+ for(let h=0;h<3;h++){const t=.25+h*.22;const p=new THREE.Vector3(...knee).lerp(new THREE.Vector3(...ankle),t);sphere(spider,[p.x+s*.035,p.y+.09,p.z],[.025,.035,.025],shadeLav,12)}
+}
+// White cloth bandage wrapped around the near front leg.
+const wrapCenter=new THREE.Vector3(-1.12,1.12,.55);
+for(let i=0;i<5;i++){
+ const y=-.13+i*.065;
+ const band=sphere(spider,[wrapCenter.x+y*.16,wrapCenter.y+y,wrapCenter.z],[.15,.035,.13],bandage,20);
+ band.rotation.z=-.35;band.rotation.y=.28;
+}
+// A few tiny tufts on the abdomen for a soft creature silhouette.
+for(let s of [-1,1])for(let i=0;i<3;i++){
+ const tuft=sphere(spider,[s*(.54+i*.08),1.95-i*.08,-.55-i*.24],[.075,.13,.075],lightLav,18);tuft.rotation.z=-s*.5;
+}
+// Ground shadow and gentle contact halo
+const halo=new THREE.Mesh(new THREE.CircleGeometry(2.05,64),new THREE.MeshBasicMaterial({color:0x263b61,transparent:true,opacity:.12}));halo.rotation.x=-Math.PI/2;halo.position.y=-.012;scene.add(halo);
+spider.position.y=0;
 document.querySelector('#rotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.classList.toggle('active',controls.autoRotate);e.currentTarget.textContent='AUTO ROTATE · '+(controls.autoRotate?'ON':'OFF')};
-document.querySelector('#reset').onclick=()=>{camera.position.set(5.9,3.7,8.6);controls.target.set(0,1.05,0);controls.update()};
-document.querySelector('#light').onclick=e=>{dramatic=!dramatic;key.intensity=dramatic?4.2:2.5;rim.intensity=dramatic?48:16;fill.intensity=dramatic?22:9;e.currentTarget.textContent='LIGHTING · '+(dramatic?'DRAMATIC':'SOFT');e.currentTarget.classList.toggle('active',!dramatic)};
+document.querySelector('#reset').onclick=()=>{camera.position.set(4.8,3.1,7.8);controls.target.set(0,1.05,0);controls.update()};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
-setTimeout(()=>document.querySelector('#loader').classList.add('hide'),900);
+function animate(t){requestAnimationFrame(animate);spider.position.y=.025+Math.sin(t*.0018)*.035;spider.rotation.z=Math.sin(t*.0012)*.018;controls.update();renderer.render(scene,camera)}animate(0);
 </script>
 </body></html>
